@@ -13,8 +13,8 @@ names, passwords and OAuth grants belong in macOS Keychain.
 1. Install from source. Requires Git, macOS and Rust stable; tested with Rust 1.98.1.
 
    ```sh
-   git clone https://github.com/nikomatsakis/taxudromeio-mcp.git
-   cd taxudromeio-mcp
+   git clone https://github.com/nikomatsakis/taxudromeio.git
+   cd taxudromeio
    cargo install --path . --locked --force
    ```
 
@@ -368,9 +368,13 @@ than a verified affected count.
 
 The project uses [Anchor Book](https://github.com/anchor-book/anchor-book), pinned
 in Cargo.toml and Cargo.lock, as a development dependency. See
-[the contributor guide](book/working-on-taxudromeio.md) for the method, fixture
+[the contributor guide](https://github.com/nikomatsakis/taxudromeio/blob/main/book/working-on-taxudromeio.md) for the method, fixture
 maintenance and verification limits. The installed executable has no runtime
 Anchor Book dependency.
+
+Development commands below run from a Git checkout. The crates.io archive
+omits the Book tooling and its Git-only development dependency, but includes
+the application tests and synthetic protocol fixtures.
 
 ```sh
 cargo fmt --check
@@ -383,3 +387,21 @@ mdbook build
 Ordinary tests use fake credential stores and deterministic protocol fixtures;
 they never access real mail or Keychain. Native Keychain and real-provider
 acceptance require an interactive operator run with `auth`.
+
+## Release preparation
+
+From a clean checkout, run the development checks above, then:
+
+```sh
+cargo package --list --locked
+cargo publish --dry-run --locked
+```
+
+Inspect the file list and generated archive before publishing. The package
+allowlist includes the embedded usage guide and public test fixtures; personal
+mail profiles and local settings must stay outside the package. After release
+checks pass, an authorized maintainer can publish with `cargo publish --locked`.
+
+## License
+
+Licensed under the [MIT license](LICENSE).

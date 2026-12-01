@@ -4,6 +4,31 @@ version = "0.1.0"
 edition = "2024"
 description = "A Keychain-backed, folder-scoped IMAP CLI and MCP server for mail triage"
 license = "MIT"
+repository = "https://github.com/nikomatsakis/taxudromeio"
+readme = "README.md"
+keywords = ["imap", "email", "mcp", "cli", "macos"]
+categories = ["command-line-utilities", "email"]
+# Anchor Book uses a Git-only dev dependency, which Cargo removes on publication.
+# Keep its adapter and tests in the repository, outside the release archive.
+include = [
+    "Cargo.toml",
+    "Cargo.lock",
+    "LICENSE",
+    "README.md",
+    "src/**",
+    "docs/skill.md",
+    "config.example.toml",
+    "tests/cli.rs",
+    "tests/mcp.rs",
+    "tests/operations.rs",
+    "tests/skill.rs",
+    "tests/fixtures/**",
+    "scripts/regenerate_tls_fixtures.py",
+]
+
+[package.metadata.docs.rs]
+default-target = "aarch64-apple-darwin"
+targets = ["aarch64-apple-darwin", "x86_64-apple-darwin"]
 
 [dependencies]
 anyhow = "1"
