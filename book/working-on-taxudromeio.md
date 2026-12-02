@@ -29,6 +29,20 @@ structure, record, and roadmap validation are also tested directly in Rust.
 The engine is a development dependency; the installed mail tool does not
 depend on it at runtime.
 
+GitHub Actions runs the CI workflow for every pull request, pushes to main,
+and manual dispatches. The `macOS checks` job uses current stable Rust on
+macos-latest to check Book structure, formatting, Clippy, all test targets,
+the mdBook build, and compilation of the release archive with cargo package.
+It uses read-only repository permissions and no secrets. Rust dependencies
+and mdBook 0.5.4 are cached; only main runs save caches. New runs cancel older
+runs for the same pull request or branch, and jobs time out after 30 minutes.
+Action revisions are pinned, with weekly Dependabot updates. The separate
+release-plz workflow handles release automation.
+
+Repository administrators can require `macOS checks` in branch protection.
+Adding the workflow does not configure that setting or demonstrate a passing
+hosted run; inspect the check result for the revision being reviewed.
+
 Ordinary tests never open Keychain or connect to a real mailbox. Fake stores
 exercise persistence failures; protocol fixtures exercise actual IMAP commands;
 MCP tests exercise initialization, tool discovery, and dispatch. Parsed CLI and
@@ -47,8 +61,8 @@ report only nonsecret connection settings and credential-presence booleans.
 Never copy personal profiles or their decoded contents into the repository.
 
 This scoped prototype uses tests and code review rather than formal proofs.
-No proof criteria are declared. Mutation tooling and CI are not configured;
-adopting a Building workflow requires agreeing on them first. Local checks do
+No proof criteria are declared. Mutation tooling is not configured;
+adopting a Building workflow requires agreeing on it first. Automated checks do
 not establish provider interoperability, crash-atomic cross-store writes, or
 MCP cancellation of an operation already accepted by a mail server.
 
